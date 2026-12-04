@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mes Habitudes</title>
+  <meta name="description" content="Coche chaque jour course, yoga flow et méditation, note ton temps et reçois ton bilan de la semaine.">
+  <meta name="theme-color" content="#14b8a6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Habitudes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app" aria-live="polite"></main>
+
+  <nav class="tabs" aria-label="Navigation">
+    <button data-tab="today"><span aria-hidden="true">✓</span>Aujourd'hui</button>
+    <button data-tab="week"><span aria-hidden="true">▦</span>Semaine</button>
+    <button data-tab="settings"><span aria-hidden="true">⏰</span>Rappels</button>
+  </nav>
+
+  <div id="toast" role="status" hidden></div>
+
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

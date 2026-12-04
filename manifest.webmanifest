@@ -1,0 +1,15 @@
+{
+  "name": "Mes Habitudes",
+  "short_name": "Habitudes",
+  "description": "Course, yoga flow, méditation : coche, note ton temps, reçois ton bilan.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f2",
+  "theme_color": "#14b8a6",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

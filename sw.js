@@ -1,7 +1,7 @@
 importScripts('./core.js');
 
-const SHELL_CACHE = 'habitudes-shell-v1';
-const SHELL = ['./', './index.html', './app.js', './core.js', './style.css', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+const SHELL_CACHE = 'habitudes-shell-v2';
+const SHELL = ['./', './index.html', './app.js', './core.js', './style.css', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './assets/4p3.jpg', './assets/4p3-avatar.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL_CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

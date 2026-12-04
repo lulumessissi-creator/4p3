@@ -103,7 +103,7 @@ function dueNotifications(state, notified, now) {
       const all = todo.length === state.activities.length;
       out.push({
         tag: key,
-        title: all ? "C'est l'heure de prendre soin de toi ✨" : 'Encore un petit effort 💪',
+        title: all ? '4p3 : c’est l’heure de bouger 💪' : '4p3 : encore un petit effort ⚡',
         body: `Pas encore fait aujourd'hui : ${todo.map(a => `${a.emoji} ${a.name}`).join(', ')}`,
       });
     }
@@ -118,7 +118,7 @@ function dueNotifications(state, notified, now) {
         const mon = weekStart(now);
         const elapsed = (dow + 6) % 7;
         const target = elapsed < 2 ? addDays(mon, -7) : mon; // lundi/mardi : bilan de la semaine passée
-        out.push({ tag: key, title: '📊 Ton bilan de la semaine', body: recapText(state, target), recap: dayKey(target) });
+        out.push({ tag: key, title: '4p3 : ton bilan de la semaine 📊', body: recapText(state, target), recap: dayKey(target) });
       }
     }
   }

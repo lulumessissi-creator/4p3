@@ -1,7 +1,9 @@
 'use strict';
 
 const STORAGE_KEY = 'habitudes-v1';
-const PALETTE = ['#ff6b4a', '#8b5cf6', '#14b8a6', '#f59e0b', '#3b82f6', '#ec4899', '#22c55e'];
+// Couleurs 4p3 : jaune, violet, vert (+ variantes pour les activités ajoutées)
+const PALETTE = ['#facc15', '#a78bfa', '#84cc16', '#c4b5fd', '#fde047', '#4ade80', '#8b5cf6'];
+const OLD_PALETTE = ['#ff6b4a', '#8b5cf6', '#14b8a6', '#f59e0b', '#3b82f6', '#ec4899', '#22c55e'];
 const QUICK_MINUTES = [10, 20, 30, 45, 60];
 const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0]; // lundi → dimanche
 
@@ -35,6 +37,8 @@ function load() {
   try {
     const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
     if (s && s.activities) {
+      // Ancien thème : on bascule les couleurs vers la palette 4p3
+      s.activities.forEach(a => { const i = OLD_PALETTE.indexOf(a.color); if (i >= 0) a.color = PALETTE[i]; });
       const base = clone(DEFAULT_STATE);
       return { ...base, ...s, reminders: { ...base.reminders, ...s.reminders, weekly: { ...base.reminders.weekly, ...(s.reminders || {}).weekly } } };
     }
@@ -119,6 +123,7 @@ function renderToday() {
       <div><h1>${title}</h1><p>${sub}${isToday ? '' : ` · <button data-act="goto" data-key="${dayKey(t)}">Revenir à aujourd'hui</button>`}</p></div>
       <button class="nav-btn" data-act="next-day" aria-label="Jour suivant" ${isToday ? 'disabled' : ''}>›</button>
     </header>
+    ${coach(key, d, isToday, doneCount)}
     ${banner}
     <div class="daybar"><span><b>${doneCount}/${state.activities.length}</b> fait${doneCount > 1 ? 's' : ''}</span>
       <span class="bar"><i style="width:${pct}%"></i></span><span><b>${formatMinutes(minutes)}</b></span></div>
@@ -126,6 +131,24 @@ function renderToday() {
     ${doneCount === state.activities.length && doneCount > 0 ? '<p class="hint" style="text-align:center">🎉 Tout est fait, bravo !</p>' : ''}
     <h2 class="section">Cette semaine</h2>
     <div class="mini-week">${mini}</div>`;
+}
+
+// Petit message de 4p3 selon où tu en es
+function coach(key, d, isToday, doneCount) {
+  const total = state.activities.length;
+  const todo = state.activities.filter(a => !getEntry(key, a.id).done).map(a => `${a.emoji} ${esc(a.name)}`);
+  const pick = list => list[d.getDate() % list.length];
+  const h = new Date().getHours();
+  let msg;
+  if (!total) msg = 'Ajoute tes activités dans l’onglet Rappels et c’est parti.';
+  else if (!isToday) msg = doneCount === total ? 'Journée complète, propre 👌' : `Tu complètes ${fmt(d, { weekday: 'long' })} ? Il manque : ${todo.join(', ')}.`;
+  else if (doneCount === total) msg = pick(['Tout est fait. Respect 🙌', 'Journée validée, le gars est fier de toi 💜', 'Full combo aujourd’hui 🔥 Repos mérité.']);
+  else if (doneCount === 0) msg = h < 12 ? pick(['Yo ! On commence la journée en bougeant ? 💪', 'Debout champion, une petite séance et c’est lancé ⚡'])
+    : h < 18 ? pick(['Pas encore bougé aujourd’hui… on y va ? 👀', 'Même 10 minutes, ça compte. Allez !'])
+    : pick(['Il est encore temps ! Même 10 minutes de méditation 🌿', 'Petite séance avant de dormir ? Je te regarde 👀']);
+  else msg = pick([`Bien joué ! Encore ${todo.join(', ')} et c’est plié.`, `${doneCount}/${total}, ça avance 💪 Reste : ${todo.join(', ')}.`]);
+  return `<section class="coach"><img class="avatar" src="assets/4p3-avatar.jpg" alt="4p3" width="64" height="64">
+    <div class="bubble"><b>4P3</b><p>${msg}</p></div></section>`;
 }
 
 // ================= Vue « Semaine » =================
@@ -178,8 +201,9 @@ function renderWeek() {
     <div class="grid-wrap"><table class="grid">
       <thead><tr><th></th>${head}</tr></thead><tbody>${rows}</tbody>
       <tfoot><tr><td></td>${foot}</tr></tfoot></table></div>
-    <h2 class="section">En bref</h2>
-    <div class="insight">${insights(s, prev, isCurrent)}</div>
+    <h2 class="section">Le mot de 4p3</h2>
+    <div class="insight word"><img src="assets/4p3.jpg" alt="4p3" loading="lazy">
+      <div>${insights(s, prev, isCurrent)}</div></div>
     <button class="btn block" data-act="share" data-mon="${dayKey(mon)}">Partager mon bilan</button>`;
 }
 
@@ -227,7 +251,7 @@ function renderSettings() {
       <button class="icon-btn" data-act="a-del" data-i="${i}" aria-label="Supprimer ${esc(a.name)}">✕</button></div>`).join('');
 
   return `
-    <header class="topbar"><div><h1>Rappels</h1><p>Pour ne pas oublier de le faire</p></div></header>
+    <header class="topbar hero"><img src="assets/4p3-avatar.jpg" alt="4p3"><div style="text-align:left"><h1>Rappels</h1><p>4p3 te tient au courant, pas d’excuse 😤</p></div></header>
     <div class="panel">${permRow}</div>
 
     <h2 class="section">Rappels quotidiens</h2>

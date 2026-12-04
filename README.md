@@ -1,6 +1,7 @@
 # Mes Habitudes
 
-Petite application (PWA) pour suivre chaque jour **course**, **yoga flow** et **méditation**.
+Petite application (PWA) pour suivre chaque jour **course**, **yoga flow** et **méditation**, avec **4p3** comme coach.
+Thème noir / vert / jaune / violet.
 
 - ✅ **Aujourd'hui** : coche tes activités et note le temps pratiqué (boutons rapides 10/20/30/45/60 min), série de jours 🔥, navigation dans les jours passés.
 - 📊 **Semaine** : bilan du lundi au dimanche — temps total, séances, jours actifs, objectifs (min/semaine), grille jour par jour, comparaison avec la semaine précédente, partage du bilan.
@@ -28,4 +29,5 @@ L'app doit être servie en HTTPS. Le workflow `.github/workflows/pages.yml` la p
 | `index.html`, `style.css`, `app.js` | Interface |
 | `core.js` | Calculs (bilan, séries, rappels) partagés avec le service worker |
 | `sw.js` | Hors ligne + notifications en arrière-plan |
-| `manifest.webmanifest`, `icons/` | Installation sur l'écran d'accueil |
+| `manifest.webmanifest`, `icons/` | Installation sur l'écran d'accueil (icône = 4p3) |
+| `assets/` | Images de 4p3 (avatar et portrait) |

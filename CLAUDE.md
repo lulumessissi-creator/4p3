@@ -16,7 +16,7 @@
 
 ## Façon de travailler
 - Tout en **français**, ton simple et direct.
-- L'utilisatrice travaille depuis son **iPhone** : pour les manips GitHub, donner des étapes courtes et précises
+- Le travail se fait depuis un **iPhone** : pour les manips GitHub, donner des étapes courtes et précises
   (sur mobile, les réglages s'affichent sous le menu : donner les liens directs, ex. `/settings/pages`).
 - Les réglages du dépôt (visibilité, Pages) ne sont pas modifiables depuis l'environnement de Claude : les lui faire faire.
 - Montrer des captures d'écran de l'app après chaque changement visuel.
